@@ -31,7 +31,11 @@ public class MainFrame extends JFrame {
     private JLabel punteggiLabel;
     private JLabel valoreLabel;
 
+    // Logica di gioco
+    private GestoreGioco gestoreGioco;
+
     public MainFrame() {
+        gestoreGioco = new GestoreGioco(1000);
         initComponents();
     }
 
@@ -70,6 +74,8 @@ public class MainFrame extends JFrame {
         stopButton = new JButton("Stop");
         punteggiLabel = new JLabel("Punteggi");
         valoreLabel = new JLabel("Valore");
+
+        startButton.addActionListener(e -> new Thread(gestoreGioco).start());
 
         JPanel buttonsPanel = new JPanel(new FlowLayout());
         buttonsPanel.add(startButton);
